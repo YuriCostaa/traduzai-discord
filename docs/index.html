@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TraduzAí — tradutor para Discord em tempo real (português)</title>
+<meta name="description" content="Plugin grátis que traduz o Discord para português em tempo real, com Mostrar original, e envia suas mensagens em inglês, espanhol, francês e outros idiomas.">
+<meta property="og:title" content="TraduzAí — tradutor para Discord">
+<meta property="og:description" content="Discord em português, em tempo real. Grátis e de código aberto.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yuricostaa.github.io/traduzai-discord/">
+<meta property="og:image" content="https://yuricostaa.github.io/traduzai-discord/midia/enviar.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #1e1f22; color: #dbdee1; font: 17px/1.6 "Segoe UI", system-ui, sans-serif; }
+    main { max-width: 820px; margin: 0 auto; padding: 40px 18px 60px; }
+    h1 { font-size: clamp(30px, 6vw, 46px); line-height: 1.15; margin: 0 0 12px; color: #fff; text-align: center; }
+    h2 { color: #fff; margin: 52px 0 14px; }
+    .centro { text-align: center; }
+    a { color: #00a8fc; }
+    .botao { display: inline-block; background: #5865f2; color: #fff; text-decoration: none; font-weight: 600; padding: 13px 26px; border-radius: 8px; margin: 6px; }
+    .botao.secundario { background: #4e5058; }
+    .alerta { background: #3a2f16; border-left: 4px solid #f0b232; padding: 12px 16px; border-radius: 6px; margin-top: 28px; }
+    video, iframe { width: 100%; border: 0; border-radius: 10px; display: block; background: #313338; }
+    video { height: auto; }
+    iframe { height: 760px; }
+    li { margin-bottom: 8px; }
+</style>
+<main>
+    <h1>Seu Discord inteiro em português</h1>
+    <p class="centro">O <b>TraduzAí</b> traduz em tempo real o que está em outro idioma, com o botão <b>Mostrar original</b>. E você escreve em português e envia em inglês, francês, espanhol e outros.</p>
+    <p class="centro">
+        <a class="botao" href="https://github.com/YuriCostaa/traduzai-discord/releases/latest/download/TraduzAi.plugin.js">⬇️ Baixar grátis</a>
+        <a class="botao secundario" href="https://github.com/YuriCostaa/traduzai-discord">Código no GitHub</a>
+    </p>
+    <div class="alerta"><b>Antes de instalar:</b> os Termos do Discord proíbem modificar o aplicativo, e sua conta pode ser suspensa. O texto traduzido é enviado ao Google Tradutor por um endereço não oficial.</div>
+
+    <h2 id="video">Veja funcionando</h2>
+    <video src="midia/traduzai.mp4" poster="midia/traduzido.png" controls muted playsinline preload="metadata"></video>
+
+    <h2>Experimente aqui</h2>
+    <p>Clique em <b>Mostrar original</b>, selecione a bio e aperte <b>Alt+T</b>, ou escolha um idioma embaixo e aperte Enter. É o plugin de verdade num chat inventado, com traduções prontas.</p>
+    <iframe src="demo.html" title="Demonstração interativa do TraduzAí" loading="lazy"></iframe>
+
+    <h2>Como instalar</h2>
+    <ol>
+        <li>Instale o <a href="https://betterdiscord.app">BetterDiscord</a>.</li>
+        <li><a href="https://github.com/YuriCostaa/traduzai-discord/releases/latest/download/TraduzAi.plugin.js">Baixe o TraduzAi.plugin.js</a>.</li>
+        <li>No Discord: <b>Configurações → Plugins → Abrir pasta de plugins</b> e coloque o arquivo lá.</li>
+        <li>Ligue o <b>TraduzAi</b> e clique em <b>Ativar</b>.</li>
+    </ol>
+    <p>Usa o Discord no navegador? Há uma <a href="https://github.com/YuriCostaa/traduzai-discord#no-navegador-tampermonkey">versão para Tampermonkey</a>, só de leitura.</p>
+    <p class="centro"><sub>Projeto independente, sem ligação com o Discord ou o Google.</sub></p>
+</main>
+</html>

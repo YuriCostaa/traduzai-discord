@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<title>Simulação TraduzAí (não é o Discord)</title>
+<style>body { background: #313338; color: #dbdee1; font: 15px sans-serif; padding: 16px; } li { list-style: none; margin-bottom: 14px; }</style>
+<p>Página de teste com mensagens falsas e tradutor de mentira.</p>
+<ul>
+  <li><div id="message-content-1">hello everyone, how are you?</div></li>
+  <li><div id="message-content-2">check this <code>npm install</code> and <a href="#">the docs</a></div></li>
+  <li><div id="message-content-3">não sei o que é isso</div></li>
+</ul>
+<div style="display:grid;border-left:4px solid #e33;background:#2b2d31;padding:8px 12px;max-width:420px;font-size:14px">
+  <div class="embedTitle__a1" style="grid-column:1/1;font-weight:600">Support ticket</div>
+  <div class="embedDescription__a1" style="grid-column:1/1">Thank you for opening a ticket</div>
+</div>
+<div id="message-accessories-9"><button>🔒 <span>Close</span></button> <button>Claim</button> <button><span>Accept the rules</span></button></div>
+<div class="channelName__a1">📢〉script-reviews</div>
+<div><span>@amigo</span> <div id="message-content-7" class="repliedTextContent_a1">see you tomorrow</div></div>
+<p id="bio">I love building games</p>
+<script>
+  // Stubs das funções do Tampermonkey.
+  const respostas = {
+    "hello everyone, how are you?": "olá pessoal, como vocês estão?",
+    "check this ⟦0⟧ and ⟦1⟧": "veja este ⟦0⟧ e ⟦1⟧",
+    "edited message for you": "mensagem editada para você",
+    "Support ticket": "Chamado de suporte",
+    "see you tomorrow": "até amanhã",
+    "I love building games": "Eu amo criar jogos",
+    "Accept the rules": "Aceitar as regras",
+    "script reviews": "avaliações de scripts",
+    "Thank you for opening a ticket": "Obrigado por abrir um chamado"
+  };
+  window.pedidos = [];
+  window.confirm = () => true;
+  window.GM_getValue = (k, d) => d;
+  window.GM_setValue = () => {};
+  window.GM_registerMenuCommand = () => {};
+  window.GM_xmlhttpRequest = ({ url, onload }) => {
+    const q = new URL(url).searchParams.get("q");
+    window.pedidos.push(q);
+    setTimeout(() => onload({ status: 200, responseText: JSON.stringify([[respostas[q] || q, "en"]]) }), 50);
+  };
+</script>
+<script src="../dist/traduzai.user.js"></script>
+</html>
