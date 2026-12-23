@@ -6,9 +6,6 @@
   <img alt="TraduzAí — tradutor para Discord" src="./assets/banner-dark.svg" width="100%">
 </picture>
 
-**O que está em outro idioma aparece em português, em tempo real.**
-E você escreve em português e envia no idioma que quiser.
-
 [**⬇️ Baixar**](https://github.com/YuriCostaa/traduzai-discord/releases/latest/download/TraduzAi.plugin.js) ·
 [**▶️ Testar no navegador**](https://yuricostaa.github.io/traduzai-discord/) ·
 [**🎬 Vídeo**](https://yuricostaa.github.io/traduzai-discord/#video) ·
