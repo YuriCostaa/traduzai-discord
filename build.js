@@ -3,7 +3,7 @@ const fs = require("fs");
 const path = require("path");
 
 const ler = f => fs.readFileSync(path.join(__dirname, f), "utf8").replace(/\r\n/g, "\n");
-const VERSAO = "1.6.1";
+const VERSAO = "1.7.0";
 const DESCRICAO = "Tradutor para Discord: traduz tudo para português em tempo real, com Mostrar original, e envia no idioma que você escolher.";
 
 const metaBD = `/**

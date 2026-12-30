@@ -2,7 +2,7 @@
  * @name TraduzAi
  * @author YuriCostaa
  * @description Tradutor para Discord: traduz tudo para português em tempo real, com Mostrar original, e envia no idioma que você escolher.
- * @version 1.6.1
+ * @version 1.7.0
  * @authorLink https://github.com/YuriCostaa
  * @website https://github.com/YuriCostaa/traduzai-discord
  * @source https://github.com/YuriCostaa/traduzai-discord
@@ -523,6 +523,13 @@ const CSS = `
 .traduzai-idioma { align-self: center; max-width: 130px; margin: 0 4px; border: 0; border-radius: 4px; padding: 2px 4px;
     background: var(--background-secondary, #2b2d31); color: var(--text-muted, #949ba4); font-size: 12px; cursor: pointer; }
 .traduzai-idioma.ativo { background: #5865f2; color: #fff; }
+.traduzai-chave { -webkit-app-region: no-drag; display: inline-flex; flex: none; align-items: center; gap: 6px; margin-right: 8px;
+    padding: 0; border: 0; background: none; color: var(--text-muted, #949ba4); font-size: 12px; cursor: pointer; }
+.traduzai-chave i { position: relative; width: 28px; height: 16px; border-radius: 8px; background: #80848e; }
+.traduzai-chave i::after { content: ""; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: #fff; transition: left .15s; }
+.traduzai-chave[aria-checked="true"] i { background: #248046; }
+.traduzai-chave[aria-checked="true"] i::after { left: 14px; }
+.traduzai-chave.solta { position: fixed; top: 40px; right: 12px; z-index: 1000; padding: 4px 8px; border-radius: 12px; background: #111214; }
 .traduzai-janela { position: fixed; right: 16px; bottom: 80px; z-index: 10000; max-width: 420px; max-height: 50vh; overflow: auto;
     white-space: pre-wrap; padding: 12px; border-radius: 8px; box-shadow: 0 8px 24px #0008; cursor: pointer;
     background: #111214; color: #dbdee1; font-size: 14px; }
@@ -564,7 +571,46 @@ module.exports = class TraduzAi {
             emDM: () => location.pathname.startsWith("/channels/@me"),
             opcoes: () => ({ traduzirDM: !!BdApi.Data.load("TraduzAi", "traduzirDM") })
         });
-        this.tradutor.iniciar();
+        if (BdApi.Data.load("TraduzAi", "automatica") !== false) this.tradutor.iniciar();
+        this.ligarChave();
+    }
+
+    /** Chave no topo da janela que liga e desliga a tradução automática. */
+    ligarChave() {
+        const chave = this.chave = document.createElement("button");
+        chave.type = "button";
+        chave.className = "traduzai-chave";
+        chave.setAttribute("role", "switch");
+        const nome = document.createElement("span");
+        nome.textContent = "Traduzir";
+        chave.append(nome, document.createElement("i"));
+        const pintar = ligada => {
+            chave.setAttribute("aria-checked", String(ligada));
+            chave.title = ligada ? "Tradução automática ligada" : "Tradução automática desligada";
+        };
+        pintar(BdApi.Data.load("TraduzAi", "automatica") !== false);
+        chave.addEventListener("click", () => {
+            const ligada = chave.getAttribute("aria-checked") !== "true";
+            BdApi.Data.save("TraduzAi", "automatica", ligada);
+            pintar(ligada);
+            if (ligada) this.tradutor.iniciar();
+            else this.tradutor.parar();
+        });
+        // Ao lado da Caixa de Entrada; sem ela, solta no canto superior direito.
+        const montar = () => {
+            const entrada = document.querySelector('[aria-label="Caixa de Entrada"], [aria-label="Inbox"]');
+            if (entrada) {
+                if (entrada.previousElementSibling === chave) return;
+                chave.classList.remove("solta");
+                entrada.before(chave);
+            } else if (!chave.isConnected) {
+                chave.classList.add("solta");
+                document.body.append(chave);
+            }
+        };
+        this.observadorChave = new MutationObserver(montar);
+        this.observadorChave.observe(document.body, { childList: true, subtree: true });
+        montar();
     }
 
     /** Traduz o que você envia, só quando um idioma está escolhido no seletor. */
@@ -636,6 +682,8 @@ module.exports = class TraduzAi {
     stop() {
         this.ligado = false;
         this.observadorEnvio?.disconnect();
+        this.observadorChave?.disconnect();
+        this.chave?.remove();
         clearTimeout(this.montagem);
         this.montagem = null;
         this.desligarSelecao?.();

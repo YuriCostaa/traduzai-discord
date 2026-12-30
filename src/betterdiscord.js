@@ -25,7 +25,46 @@ module.exports = class TraduzAi {
             emDM: () => location.pathname.startsWith("/channels/@me"),
             opcoes: () => ({ traduzirDM: !!BdApi.Data.load("TraduzAi", "traduzirDM") })
         });
-        this.tradutor.iniciar();
+        if (BdApi.Data.load("TraduzAi", "automatica") !== false) this.tradutor.iniciar();
+        this.ligarChave();
+    }
+
+    /** Chave no topo da janela que liga e desliga a tradução automática. */
+    ligarChave() {
+        const chave = this.chave = document.createElement("button");
+        chave.type = "button";
+        chave.className = "traduzai-chave";
+        chave.setAttribute("role", "switch");
+        const nome = document.createElement("span");
+        nome.textContent = "Traduzir";
+        chave.append(nome, document.createElement("i"));
+        const pintar = ligada => {
+            chave.setAttribute("aria-checked", String(ligada));
+            chave.title = ligada ? "Tradução automática ligada" : "Tradução automática desligada";
+        };
+        pintar(BdApi.Data.load("TraduzAi", "automatica") !== false);
+        chave.addEventListener("click", () => {
+            const ligada = chave.getAttribute("aria-checked") !== "true";
+            BdApi.Data.save("TraduzAi", "automatica", ligada);
+            pintar(ligada);
+            if (ligada) this.tradutor.iniciar();
+            else this.tradutor.parar();
+        });
+        // Ao lado da Caixa de Entrada; sem ela, solta no canto superior direito.
+        const montar = () => {
+            const entrada = document.querySelector('[aria-label="Caixa de Entrada"], [aria-label="Inbox"]');
+            if (entrada) {
+                if (entrada.previousElementSibling === chave) return;
+                chave.classList.remove("solta");
+                entrada.before(chave);
+            } else if (!chave.isConnected) {
+                chave.classList.add("solta");
+                document.body.append(chave);
+            }
+        };
+        this.observadorChave = new MutationObserver(montar);
+        this.observadorChave.observe(document.body, { childList: true, subtree: true });
+        montar();
     }
 
     /** Traduz o que você envia, só quando um idioma está escolhido no seletor. */
@@ -97,6 +136,8 @@ module.exports = class TraduzAi {
     stop() {
         this.ligado = false;
         this.observadorEnvio?.disconnect();
+        this.observadorChave?.disconnect();
+        this.chave?.remove();
         clearTimeout(this.montagem);
         this.montagem = null;
         this.desligarSelecao?.();

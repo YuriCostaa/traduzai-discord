@@ -513,6 +513,13 @@ const CSS = `
 .traduzai-idioma { align-self: center; max-width: 130px; margin: 0 4px; border: 0; border-radius: 4px; padding: 2px 4px;
     background: var(--background-secondary, #2b2d31); color: var(--text-muted, #949ba4); font-size: 12px; cursor: pointer; }
 .traduzai-idioma.ativo { background: #5865f2; color: #fff; }
+.traduzai-chave { -webkit-app-region: no-drag; display: inline-flex; flex: none; align-items: center; gap: 6px; margin-right: 8px;
+    padding: 0; border: 0; background: none; color: var(--text-muted, #949ba4); font-size: 12px; cursor: pointer; }
+.traduzai-chave i { position: relative; width: 28px; height: 16px; border-radius: 8px; background: #80848e; }
+.traduzai-chave i::after { content: ""; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: #fff; transition: left .15s; }
+.traduzai-chave[aria-checked="true"] i { background: #248046; }
+.traduzai-chave[aria-checked="true"] i::after { left: 14px; }
+.traduzai-chave.solta { position: fixed; top: 40px; right: 12px; z-index: 1000; padding: 4px 8px; border-radius: 12px; background: #111214; }
 .traduzai-janela { position: fixed; right: 16px; bottom: 80px; z-index: 10000; max-width: 420px; max-height: 50vh; overflow: auto;
     white-space: pre-wrap; padding: 12px; border-radius: 8px; box-shadow: 0 8px 24px #0008; cursor: pointer;
     background: #111214; color: #dbdee1; font-size: 14px; }

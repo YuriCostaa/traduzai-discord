@@ -1,6 +1,6 @@
 # 🌍 TraduzAí — Discord translator
 
-Real-time translation of Discord into **Brazilian Portuguese**, with a "Show original" button, and outgoing translation into the language you pick. The interface is in Portuguese.
+Real-time translation of Discord into **Brazilian Portuguese**, with a "Show original" button, and outgoing translation into the language you pick. A "Traduzir" switch at the top of Discord turns automatic translation off and on (plugin only). The interface is in Portuguese.
 
 [**Download**](https://github.com/YuriCostaa/traduzai-discord/releases/latest/download/TraduzAi.plugin.js) · [**Live demo**](https://yuricostaa.github.io/traduzai-discord/) · [**Português**](README.md)
 

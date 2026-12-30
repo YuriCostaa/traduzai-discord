@@ -26,6 +26,7 @@
 |---|---|
 | 💬 **Traduz o que você lê** | Mensagens, caixas de bots, botões, nomes de canais, tópicos e prévia de resposta. De qualquer idioma que o Google reconheça (botões e nomes muito curtos, só do inglês). |
 | 👀 **Mostrar original** | Um clique, como no X. |
+| 🔘 **Chave Traduzir** | No topo do Discord: desliga e liga a tradução automática quando quiser (só no plugin). |
 | ✍️ **Envia em outro idioma** | Inglês, espanhol, francês, alemão, italiano, japonês, coreano, russo ou chinês. Vale só para aquele chat. |
 | ⌨️ **Alt+T** | Selecione qualquer texto (bio, regras, janelas de bots) e traduza na hora. |
 | 🔒 **DMs desligadas por padrão** | Você liga nas configurações se quiser. |
